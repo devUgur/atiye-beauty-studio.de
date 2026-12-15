@@ -1,0 +1,15 @@
+# Deploys through the platform's reusable workflow (uguroezdamar.com, ADR 0063):
+# push to dev -> dev Worker on workers.dev, pull request -> preview, push to main -> production Worker.
+name: Deploy
+
+on:
+  push: { branches: [main, dev] }
+  pull_request: { types: [opened, synchronize, reopened, closed] }
+
+permissions: { contents: read, deployments: write, pull-requests: read, id-token: write }
+
+jobs:
+  deploy:
+    uses: devUgur/uguroezdamar.com/.github/workflows/project-deploy.yml@env-v2
+    with: { vault: "https://api-dev.uguroezdamar.com" }
+    secrets: inherit

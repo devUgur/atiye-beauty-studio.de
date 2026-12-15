@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@source not "../legacy";
+
+/*
+ * Design tokens. Concept: a paper figure you tap, and a till that adds up. The figure is the price list.
+ * - lilac and ink (a deep violet): the room, calm and cool, away from the beige and rosé of the trade.
+ * - sun: the light of the laser. It marks what is chosen and what to do next; pale, what a package brings along.
+ * - limb: the figure at rest. The same violet family, so no skin colour is the default.
+ * - Gabarito for headlines and prices: round and solid like the parts of the figure. Instrument Sans for text.
+ * Round shapes belong to the figure and to what can be pressed.
+ */
+@theme {
+  --color-lilac: #e5e2f6;
+  --color-limb: #a79fd8;
+  --color-limb-deep: #8a80c6;
+  --color-ink: #2a1140;
+  --color-soft: #5d4a72;
+  --color-sun: #ff8a2b;
+  --color-sun-pale: #ffc58f;
+  --color-sun-deep: #f27411;
+  --color-alert: #b3122f;
+
+  --font-display: "Gabarito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  .font-extrabold {
+    font-family: var(--font-display);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 0.75rem;
+    text-underline-offset: 0.3em;
+  }
+  .nav-link:hover {
+    text-decoration: underline;
+  }
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-sun);
+    color: var(--color-ink);
+    padding-inline: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+  .button:hover {
+    background: var(--color-sun-deep);
+  }
+  .button-dark {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .button-dark:hover {
+    background: #43205f;
+  }
+  .button:focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .bg-ink .button:focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  .switch {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .switch:has(:checked) {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+  .switch:has(:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .line {
+    display: flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .line:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .line:has(:checked) {
+    font-weight: 600;
+  }
+  .box {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    cursor: pointer;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.4rem;
+  }
+  .box:checked {
+    background: var(--color-sun) center / 1rem no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232a1140' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.500l3.500 3.500L13 4.500'/%3E%3C/svg%3E");
+  }
+
+  /* The figure: every zone is a group of shapes in one colour, limbs are thick round strokes. */
+  .figure {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .still {
+    fill: color-mix(in srgb, var(--color-limb) 45%, var(--color-lilac));
+  }
+  .zone {
+    --part: var(--color-limb);
+    cursor: pointer;
+    fill: var(--part);
+    stroke: var(--part);
+    stroke-width: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zone * {
+    transition:
+      fill 160ms,
+      stroke 160ms;
+  }
+  .zone .limb {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .zone .block {
+    stroke-linejoin: round;
+    stroke-width: 5;
+  }
+  /* Small parts lie on larger ones and need an edge, which also widens the target. */
+  .zone .dot {
+    stroke: var(--color-lilac);
+    stroke-width: 2.5;
+  }
+  @media (hover: hover) {
+    .zone:hover {
+      --part: var(--color-limb-deep);
+    }
+  }
+  .zone[data-on="chosen"] {
+    --part: var(--color-sun);
+  }
+  .zone[data-on="included"] {
+    --part: var(--color-sun-pale);
+  }
+  .ink-line {
+    fill: none;
+    pointer-events: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zone *,
+  .button {
+    transition: none;
+  }
+}
