@@ -4,6 +4,8 @@
   //   branch main -> atiye-demo on workers.dev
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "atiye-demo",
+  // The platform's account. A login to another account fails here instead of publishing there.
+  "account_id": "4a35dadb67f662616fe6911bfbeecc0b",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./out", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
   "workers_dev": true,
