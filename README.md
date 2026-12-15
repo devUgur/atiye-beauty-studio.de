@@ -32,7 +32,6 @@ der Branche. Die Tokens stehen mit Begründung in [`app/globals.css`](app/global
 | Körperbild | Vier Bilddateien, je Geschlecht und Farbschema | Eine Figur aus SVG, bedienbar |
 | Hauptaktion | Termin über Calendly | Beratung anfragen, mit der Auswahl |
 | Bilder | Fotos von Personen, 48 MB | Keine Fotos |
-| Aussagen | Zertifikat, Kundenzahlen, dauerhafter Erfolg, ohne Beleg | Nur Preise und Ablauf |
 | Abhängigkeiten | 22 Pakete zur Laufzeit | Next.js, React, zwei selbst gehostete Schriften |
 | Tests | Keine | Preisrechner und Inhalte (`pnpm test`), Typprüfung |
 
@@ -53,7 +52,7 @@ darunter; beide zeigen dieselbe Auswahl.
 ## Was bewusst fehlt
 
 - Inhaberin, Adresse, Telefon, E-Mail und Öffnungszeiten.
-- Aussagen zu Zertifikaten, Kundenzahlen und Behandlungserfolg: Dafür gibt es keinen Beleg.
+- Aussagen zu Zertifikaten, Kundenzahlen und Behandlungserfolg.
 - Die Pakete 4 und 5 für Frauen: Sie enthielten dieselben Stellen wie Paket 3 zu einem höheren Preis.
 - Welche Stellen „Gesicht komplett“ umfasst, war 2025 nicht festgehalten. Die Demo nimmt fünf an.
 - Versand und Kalender. Preise und Ablauf sind von 2025 und vom Studio nicht bestätigt.
