@@ -222,7 +222,7 @@ export function Planner() {
                     : "Sie haben noch keine Stelle gewählt. Das geht auch erst im Gespräch."}
                 </p>
               </div>
-              <form ref={form} noValidate onSubmit={onSubmit} className="grid gap-5">
+              <form method="post" ref={form} noValidate onSubmit={onSubmit} className="grid gap-5">
                 {field("name", "Ihr Name", "name")}
                 {field("contact", "Telefon oder E-Mail")}
                 <button type="submit" className="button button-dark">
